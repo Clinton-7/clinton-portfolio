@@ -416,7 +416,7 @@ body.has-bar{--bar:42px}
   .promo-bar{height:38px}
   .promo-text,.promo-cta,.promo-tag{display:none}
   .promo-link{gap:10px;font-size:.84rem;padding:0 44px 0 10px}
-  .promo-link::after{content:"20% off + free website audit";font-weight:600}
+  .promo-link::after{content:"Christmas sale: 25% off + free audit";font-weight:600}
   .nav-links{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:26px;font-size:1.3rem;background:var(--white);opacity:0;pointer-events:none;transition:opacity .25s}
   .nav-links.open{opacity:1;pointer-events:auto}
   .nav-links a:not(.btn){color:var(--ink)}
@@ -665,3 +665,15 @@ body.has-bar{--bar:42px}
   .gj-node{grid-row:span 3;margin:0}
   .gj-tags{justify-content:flex-start}
 }
+
+/* ===== Christmas sale touches ===== */
+:root{--xmas:#B3261E;--xmas-soft:#FBE9E7}
+.promo-tag{background:var(--xmas);color:#fff;padding:2px 9px;border-radius:4px}
+.promo-tag::before{content:"❄ ";font-weight:400}
+.promo-bar::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 20px 8px,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 120px 22px,rgba(255,255,255,.6),transparent),radial-gradient(1.5px 1.5px at 260px 14px,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 380px 30px,rgba(255,255,255,.5),transparent);background-size:420px 42px;animation:barSnow 6s linear infinite}
+@keyframes barSnow{to{background-position:40px 42px}}
+.hp-tag{color:var(--xmas)}
+.hp-tag::before{content:"❄ "}
+.deal-pill{color:var(--xmas);background:var(--xmas-soft)}
+.plan.popular .deal-pill{color:#fff;background:var(--xmas)}
+@media (prefers-reduced-motion:reduce){.promo-bar::after{animation:none}}

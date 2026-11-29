@@ -21,12 +21,12 @@
     <div class="hp-modal" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
       <button class="hp-close" aria-label="Close">×</button>
       <div class="hp-glow" aria-hidden="true"></div>
-      <span class="hp-tag">Holiday offer</span>
-      <h2 id="hpTitle"><span class="hp-big">20% OFF</span> every website package</h2>
-      <p>Plus a <b>free website audit</b> when you book a call. Book before 31 December to lock in your discount.</p>
+      <span class="hp-tag">Christmas sale</span>
+      <h2 id="hpTitle"><span class="hp-big">25% OFF</span> every website package</h2>
+      <p>Plus a <b>free website audit</b> when you book a call. Book before 31 December to lock in your Christmas discount.</p>
       <div class="hp-clock" aria-label="Time left"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
       <div class="hp-actions">
-        <button class="btn hp-claim">Claim 20% off</button>
+        <button class="btn hp-claim">Claim 25% off</button>
         <button class="btn btn-ghost hp-audit">Book free audit</button>
       </div>
       <button class="hp-later">No thanks, maybe later</button>
@@ -168,7 +168,7 @@
       const on = offerOn();
       const rows = prices().map(p => `• <b>${p.name}</b> — ${p.per ? `$${p.now}${p.per}` : on ? `<s>$${p.base}</s> <b>$${p.now}</b>` : `from $${p.now}`}`).join("<br>");
       botSay([
-        `Here are Clinton's packages${on ? " — with the <b>holiday 20% off</b> already applied 🎉" : ""}:`,
+        `Here are Clinton's packages${on ? " — with the <b>Christmas 25% off</b> already applied 🎉" : ""}:`,
         rows,
         "These are starting prices. You'll get a fixed-scope quote before any work starts, and you can pay in milestones by invoice or through Upwork.",
       ], [ { label: "👀 See full packages", run: () => { goTo("#pricing"); botSay("Scrolled you to the packages 👇", MENU); } }, A.book, A.msg ]);
@@ -176,7 +176,7 @@
     offer: () => {
       if (!offerOn()) return botSay("There's no special offer running right now, but you can always book a free consultation call.", [A.book, A.menu]);
       botSay([
-        "🎁 <b>Holiday offer:</b> 20% off every website package, plus a <b>free website audit</b> when you book a call.",
+        "🎄 <b>Christmas sale:</b> 25% off every website package, plus a <b>free website audit</b> when you book a call.",
         "It ends on <b>31 December</b> — book before then to lock in the discount.",
       ], [ { label: "💲 Show discounted prices", run: R.pricing }, A.book, A.wa ]);
     },
@@ -206,7 +206,7 @@
     ], [ A.wa, A.msg, A.book, A.menu ]),
   };
   const MENU = [
-    { label: "🎁 Holiday offer", run: R.offer },
+    { label: "🎄 Christmas sale", run: R.offer },
     { label: "🧰 Services", run: R.services },
     { label: "💲 Pricing", run: R.pricing },
     { label: "🖼 See work", run: R.work },
@@ -216,7 +216,7 @@
   const INTENTS = [
     [/\b(hi|hello|hey|good (morning|afternoon|evening))\b/, R.hi],
     [/thank|thanks|cheers/, R.thanks],
-    [/offer|discount|promo|holiday|black ?friday|deal|sale|coupon/, R.offer],
+    [/offer|discount|promo|holiday|christmas|xmas|black ?friday|deal|sale|coupon/, R.offer],
     [/price|pric|cost|how much|budget|rate|charge|fee|cheap|expensive|\$/, R.pricing],
     [/pay|payment|invoice|upwork|milestone|deposit/, R.payment],
     [/seo|google|rank|marketing|email|klaviyo|crm|hubspot|zapier|gohighlevel|ads?\b|campaign/, R.marketing],
@@ -232,7 +232,7 @@
   function greet() {
     botSay([
       "Hi! 👋 I'm Clinton's assistant.",
-      offerOn() ? "Clinton builds and fixes WordPress websites that bring in customers — and right now there's <b>20% off every package</b> 🎁. What can I help you with?" : "Clinton builds and fixes WordPress websites that bring in customers. What can I help you with?",
+      offerOn() ? "Clinton builds and fixes WordPress websites that bring in customers — and right now there's <b>25% off every package for Christmas</b> 🎄. What can I help you with?" : "Clinton builds and fixes WordPress websites that bring in customers. What can I help you with?",
     ], MENU);
   }
 
