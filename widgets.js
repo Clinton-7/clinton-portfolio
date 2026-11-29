@@ -21,7 +21,7 @@
     <div class="hp-modal" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
       <button class="hp-close" aria-label="Close">×</button>
       <div class="hp-glow" aria-hidden="true"></div>
-      <span class="hp-tag">🎁 Holiday offer</span>
+      <span class="hp-tag">Holiday offer</span>
       <h2 id="hpTitle"><span class="hp-big">20% OFF</span> every website package</h2>
       <p>Plus a <b>free website audit</b> when you book a call. Book before 31 December to lock in your discount.</p>
       <div class="hp-clock" aria-label="Time left"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>

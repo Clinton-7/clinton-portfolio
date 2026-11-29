@@ -162,7 +162,7 @@ function loadShot(img, src, onReady, tries = 0) {
       // Never lose the lead: offer to send the same message on WhatsApp in one tap
       const text = `Hi Clinton, I'm ${data.name} (${data.email}).\nService: ${data.service}\nBudget: ${data.budget || "Not sure yet"}\nWebsite: ${data.website || "—"}\n\n${data.message}`;
       status.className = "form-status err";
-      status.innerHTML = `Sorry, the form couldn't send just now. <a class="form-wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">Send this message on WhatsApp instead →</a>`;
+      status.innerHTML = `Sorry, the form couldn't send just now. <a class="form-wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">Send this message on WhatsApp instead</a>`;
     } finally {
       btn.classList.remove("loading");
     }
@@ -239,9 +239,6 @@ addEventListener("scroll", () => {
   prog.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
 }, { passive: true });
 
-/* ---------- cursor glow ---------- */
-const glow = $(".cursor-glow");
-if (!isTouch) addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
 
 /* ---------- split headlines ---------- */
 $$(".split").forEach(h => {
@@ -339,7 +336,7 @@ function runTyper(el) {
 
 /* ---------- particle network ---------- */
 (function particles() {
-  const c = $("#particles"), ctx = c.getContext("2d");
+  const c = $("#particles"); if (!c) return; const ctx = c.getContext("2d");
   let W, H, pts = [], mouse = { x: -999, y: -999 };
   const DPR = Math.min(devicePixelRatio || 1, 2);
   function size() {
@@ -494,7 +491,7 @@ if (!isTouch) $$(".magnetic").forEach(b => {
 
 /* ---------- contact aurora ---------- */
 (function aurora() {
-  const c = $("#contactGlow"), ctx = c.getContext("2d");
+  const c = $("#contactGlow"); if (!c) return; const ctx = c.getContext("2d");
   const blobs = [
     { c: "47,169,236", r: .55, s: .00031, o: 0 },
     { c: "95,224,196", r: .45, s: .00023, o: 2 },
