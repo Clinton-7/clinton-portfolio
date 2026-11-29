@@ -240,6 +240,10 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 
+/* ---------- cursor glow ---------- */
+const glow = $(".cursor-glow");
+if (glow && !isTouch) addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+
 /* ---------- split headlines ---------- */
 $$(".split").forEach(h => {
   const words = h.textContent.trim().split(/\s+/);
@@ -363,9 +367,9 @@ function runTyper(el) {
         const a = pts[i];
         for (let j = i + 1; j < pts.length; j++) {
           const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) { ctx.strokeStyle = `rgba(95,224,196,${(1 - d / 130) * .25})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          if (d < 130) { ctx.strokeStyle = `rgba(143,195,214,${(1 - d / 130) * .22})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
         }
-        ctx.fillStyle = "rgba(47,169,236,.8)"; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
+        ctx.fillStyle = "rgba(197,215,228,.7)"; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill();
       }
     }
     requestAnimationFrame(frame);
@@ -493,9 +497,9 @@ if (!isTouch) $$(".magnetic").forEach(b => {
 (function aurora() {
   const c = $("#contactGlow"); if (!c) return; const ctx = c.getContext("2d");
   const blobs = [
-    { c: "47,169,236", r: .55, s: .00031, o: 0 },
-    { c: "95,224,196", r: .45, s: .00023, o: 2 },
-    { c: "36,102,173", r: .6, s: .00017, o: 4 },
+    { c: "27,108,138", r: .55, s: .00031, o: 0 },
+    { c: "143,195,214", r: .45, s: .00023, o: 2 },
+    { c: "15,34,49", r: .6, s: .00017, o: 4 },
   ];
   let W, H, visible = false;
   function size() { W = c.width = c.clientWidth; H = c.height = c.clientHeight; }
@@ -504,11 +508,11 @@ if (!isTouch) $$(".magnetic").forEach(b => {
   function frame(t) {
     if (visible) {
       ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = "lighter";
+      ctx.globalCompositeOperation = "source-over";
       for (const b of blobs) {
         const x = W * (.5 + .38 * Math.sin(t * b.s + b.o)), y = H * (.5 + .35 * Math.cos(t * b.s * 1.3 + b.o));
         const g = ctx.createRadialGradient(x, y, 0, x, y, Math.max(W, H) * b.r);
-        g.addColorStop(0, `rgba(${b.c},.28)`); g.addColorStop(1, `rgba(${b.c},0)`);
+        g.addColorStop(0, `rgba(${b.c},.10)`); g.addColorStop(1, `rgba(${b.c},0)`);
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       }
     }

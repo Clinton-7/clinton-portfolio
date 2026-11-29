@@ -17,6 +17,7 @@
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
 
   <!-- NAV -->
   <div class="promo-bar" id="promoBar" hidden>
@@ -40,7 +41,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#about">About</a>
       <a href="#reviews">Reviews</a>
-      <a href="#contact" class="btn btn-sm">Hire me</a>
+      <a href="#contact" class="btn btn-sm magnetic">Hire me</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
   </header>
@@ -48,6 +49,7 @@
   <main id="top">
     <!-- HERO SLIDER -->
     <section class="hero" id="hero" aria-roledescription="carousel">
+      <canvas id="particles" aria-hidden="true"></canvas>
 
       <div class="slides">
         <!-- Slide 1 -->
@@ -56,15 +58,16 @@
           <div class="slide-inner">
             <div class="slide-copy">
               <p class="eyebrow layer" style="--d:.1s">WordPress, Elementor and WooCommerce</p>
-              <h1 class="headline layer" style="--d:.25s">Websites that turn visitors into clients.</h1>
+              <h1 class="headline layer split" style="--d:.25s">Websites that turn visitors into clients.</h1>
               <p class="lead layer" style="--d:.7s">I'm Clinton — a WordPress developer with 5+ years building, redesigning and rescuing sites for 50+ clients across 7 countries.</p>
               <div class="cta-row layer" style="--d:.9s">
-                <a href="#work" class="btn">See my work</a>
-                <a href="#contact" class="btn btn-ghost" data-calendly>Book a free call</a>
+                <a href="#work" class="btn magnetic">See my work</a>
+                <a href="#contact" class="btn btn-ghost magnetic" data-calendly>Book a free call</a>
               </div>
             </div>
             <div class="slide-visual layer from-right" style="--d:.4s">
               <div class="portrait">
+                <div class="ring"></div>
                 <img src="/assets/clinton.jpg" alt="Clinton Nnoshiri" width="720" height="1080" />
                 <div class="chip chip-a"><span class="dot"></span> Available for projects</div>
                 <div class="chip chip-b">5+ yrs WordPress</div>
@@ -79,10 +82,10 @@
           <div class="slide-inner">
             <div class="slide-copy">
               <p class="eyebrow layer" style="--d:.1s">E-commerce and redesigns</p>
-              <h2 class="headline layer" style="--d:.25s">Stores that look premium and sell harder.</h2>
+              <h2 class="headline layer split" style="--d:.25s">Stores that look premium and sell harder.</h2>
               <p class="lead layer" style="--d:.7s">WooCommerce and e-commerce redesigns for beauty, pet-health and retail brands — clean product pages, smooth checkout, flawless on mobile.</p>
               <div class="cta-row layer" style="--d:.9s">
-                <a href="#work" class="btn" data-filter-link="ecommerce">View e-commerce work</a>
+                <a href="#work" class="btn magnetic" data-filter-link="ecommerce">View e-commerce work</a>
               </div>
             </div>
             <div class="slide-visual layer from-right" style="--d:.4s">
@@ -101,10 +104,10 @@
           <div class="slide-inner">
             <div class="slide-copy">
               <p class="eyebrow layer" style="--d:.1s">Fixes, migrations and maintenance</p>
-              <h2 class="headline layer" style="--d:.25s">Broken layout? Slow site? Consider it fixed.</h2>
+              <h2 class="headline layer split" style="--d:.25s">Broken layout? Slow site? Consider it fixed.</h2>
               <p class="lead layer" style="--d:.7s">Mobile header bugs, broken Elementor sections, site migrations and ongoing care — fixed quickly, without breaking the rest of your site.</p>
               <div class="cta-row layer" style="--d:.9s">
-                <a href="#contact" class="btn">Get it fixed</a>
+                <a href="#contact" class="btn magnetic">Get it fixed</a>
               </div>
             </div>
             <div class="slide-visual layer from-right" style="--d:.4s">
@@ -118,19 +121,21 @@
       </div>
 
       <div class="slider-ui">
-        <button class="arrow prev" aria-label="Previous slide">←</button>
+        <button class="arrow prev magnetic" aria-label="Previous slide">←</button>
         <div class="slide-count"><b id="slideNow">01</b> / <span>03</span></div>
         <div class="bars" id="bars"></div>
-        <button class="arrow next" aria-label="Next slide">→</button>
+        <button class="arrow next magnetic" aria-label="Next slide">→</button>
       </div>
       <a href="#marquee" class="scroll-hint" aria-label="Scroll down"><span></span></a>
     </section>
 
-    <!-- TOOLS -->
-    <section class="toolstrip wrap" aria-label="What I work with">
-      <p>What I work with</p>
-      <ul><li>WordPress</li><li>Landing Pages</li><li>Elementor Pro</li><li>WooCommerce</li><li>Responsive Design</li><li>Local SEO</li><li>Email Marketing</li><li>CRM & Automation</li><li>Site Migration</li><li>Bookings & Memberships</li><li>Bug Fixing</li><li>Speed Optimisation</li><li>Maintenance</li></ul>
-    </section>
+    <!-- MARQUEE -->
+    <div class="marquee" id="marquee" aria-hidden="true">
+      <div class="track">
+        <span>WordPress</span><span>Landing Pages</span><span>Elementor Pro</span><span>WooCommerce</span><span>Responsive Design</span><span>Local SEO</span><span>Email Marketing</span><span>CRM & Automation</span><span>Site Migration</span><span>Bookings & Memberships</span><span>Bug Fixing</span><span>Speed Optimisation</span><span>Maintenance</span>
+        <span>WordPress</span><span>Landing Pages</span><span>Elementor Pro</span><span>WooCommerce</span><span>Responsive Design</span><span>Local SEO</span><span>Email Marketing</span><span>CRM & Automation</span><span>Site Migration</span><span>Bookings & Memberships</span><span>Bug Fixing</span><span>Speed Optimisation</span><span>Maintenance</span>
+      </div>
+    </div>
 
     <!-- STATS -->
     <section class="stats wrap">
@@ -268,8 +273,8 @@
           <p>Get a free website audit — I'll show you exactly what's holding your site back and how to fix it.</p>
         </div>
         <div class="cta-row">
-          <a href="#contact" class="btn" data-calendly>Get my free audit</a>
-          <a class="btn btn-ghost wa-btn" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a href="#contact" class="btn magnetic" data-calendly>Get my free audit</a>
+          <a class="btn btn-ghost wa-btn magnetic" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -281,15 +286,15 @@
         <h2>Everything your WordPress site needs.</h2>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087q.036.078.078.149c-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709A10.79 10.79 0 0 1 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></div><h3>WordPress design & development</h3><p>Custom WordPress websites designed and built from scratch — fast, responsive and easy for you to update.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.13 22.19-1.63-3.83c1.57-.58 3.04-1.36 4.4-2.27zM5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.66 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83s-2.05.78-2.83 0m-5.66 7.07-1.41-1.41zM6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22zM2 22h1.41l4.77-4.76-1.42-1.41L2 20.59zm0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76z"/></svg></div><h3>Landing pages</h3><p>High-converting landing pages for ads, launches and offers — one clear message, one clear action.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.372 0 0 5.372 0 12c0 6.626 5.372 12 12 12s12-5.372 12-12c0-6.626-5.372-12-12-12M9 17H7V7h2Zm8 0h-6v-2h6Zm0-4h-6v-2h6Zm0-4h-6V7h6Z"/></svg></div><h3>Elementor website builds</h3><p>Pixel-perfect Elementor sites with service pages, service areas, free-estimate forms and strong calls to action.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2M1 2v2h2l3.6 7.59-1.36 2.45c-.15.28-.24.61-.24.96a2 2 0 0 0 2 2h12v-2H7.42a.25.25 0 0 1-.25-.25q0-.075.03-.12L8.1 13h7.45c.75 0 1.41-.42 1.75-1.03l3.58-6.47c.07-.16.12-.33.12-.5a1 1 0 0 0-1-1H5.21l-.94-2M7 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg></div><h3>WooCommerce & e-commerce</h3><p>Store setups and redesigns that make products shine and checkout effortless on every screen.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14H6c-2.2 0-4 1.8-4 4s1.8 4 4 4h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2M6 20c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m.3-8L13 5.3c.8-.8 2-.8 2.8 0l2.8 2.8c.8.8.8 2 0 2.8l-.9 1.1zM2 13.5V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v1.5z"/></svg></div><h3>Website redesigns</h3><p>Turn a dated site into a modern one without losing your content, rankings or what already works.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 7h-2.81c-.45-.8-1.07-1.5-1.82-2L16 3.41 14.59 2l-2.17 2.17a6 6 0 0 0-2.83 0L7.41 2 6 3.41 7.62 5c-.75.5-1.36 1.21-1.81 2H3v2h2.09c-.06.33-.09.66-.09 1v1H3v2h2v1c0 .34.03.67.09 1H3v2h2.81A6 6 0 0 0 13 19.65V19c0-2.54 1.61-4.8 4-5.65V13h2v-2h-2v-1c0-.34-.03-.67-.09-1H19zm-6 8H9v-2h4zm0-4H9V9h4zm4.75 11.16-2.75-3L16.16 18l1.59 1.59L21.34 16l1.16 1.41z"/></svg></div><h3>Bug fixing & maintenance</h3><p>Broken headers, misbehaving sections, plugin conflicts — fixed fast, then kept updated and healthy.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></div><h3>Migrations & hosting setup</h3><p>Move hosts or domains safely, set up hosting, SSL and email, with everything checked on the other side.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 16a3 3 0 0 1-3-3c0-1.12.61-2.1 1.5-2.61l9.71-5.62-5.53 9.58c-.5.98-1.51 1.65-2.68 1.65m0-13c1.81 0 3.5.5 4.97 1.32l-2.1 1.21C14 5.19 13 5 12 5a8 8 0 0 0-8 8c0 2.21.89 4.21 2.34 5.65h.01c.39.39.39 1.02 0 1.41s-1.03.39-1.42.01A9.97 9.97 0 0 1 2 13 10 10 0 0 1 12 3m10 10c0 2.76-1.12 5.26-2.93 7.07-.39.38-1.02.38-1.41-.01a.996.996 0 0 1 0-1.41A7.95 7.95 0 0 0 20 13c0-1-.19-2-.54-2.9L20.67 8C21.5 9.5 22 11.18 22 13"/></svg></div><h3>Speed & security</h3><p>Faster load times, image and caching optimisation, backups and security hardening for peace of mind.</p></div>
-        <div class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L21 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M19 8H5v11h4.5c.31.75.76 1.42 1.31 2H5a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2v8.03c-.5-.81-1.2-1.49-2-2.03z"/></svg></div><h3>SEO, bookings & memberships</h3><p>SEO-ready structure and local pages, plus booking, membership and form features for studios and clinics.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087q.036.078.078.149c-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709A10.79 10.79 0 0 1 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg></div><h3>WordPress design & development</h3><p>Custom WordPress websites designed and built from scratch — fast, responsive and easy for you to update.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m13.13 22.19-1.63-3.83c1.57-.58 3.04-1.36 4.4-2.27zM5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.66 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83s-2.05.78-2.83 0m-5.66 7.07-1.41-1.41zM6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22zM2 22h1.41l4.77-4.76-1.42-1.41L2 20.59zm0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76z"/></svg></div><h3>Landing pages</h3><p>High-converting landing pages for ads, launches and offers — one clear message, one clear action.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C5.372 0 0 5.372 0 12c0 6.626 5.372 12 12 12s12-5.372 12-12c0-6.626-5.372-12-12-12M9 17H7V7h2Zm8 0h-6v-2h6Zm0-4h-6v-2h6Zm0-4h-6V7h6Z"/></svg></div><h3>Elementor website builds</h3><p>Pixel-perfect Elementor sites with service pages, service areas, free-estimate forms and strong calls to action.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2M1 2v2h2l3.6 7.59-1.36 2.45c-.15.28-.24.61-.24.96a2 2 0 0 0 2 2h12v-2H7.42a.25.25 0 0 1-.25-.25q0-.075.03-.12L8.1 13h7.45c.75 0 1.41-.42 1.75-1.03l3.58-6.47c.07-.16.12-.33.12-.5a1 1 0 0 0-1-1H5.21l-.94-2M7 18c-1.11 0-2 .89-2 2a2 2 0 0 0 2 2 2 2 0 0 0 2-2 2 2 0 0 0-2-2"/></svg></div><h3>WooCommerce & e-commerce</h3><p>Store setups and redesigns that make products shine and checkout effortless on every screen.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14H6c-2.2 0-4 1.8-4 4s1.8 4 4 4h14c1.1 0 2-.9 2-2v-4c0-1.1-.9-2-2-2M6 20c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2m.3-8L13 5.3c.8-.8 2-.8 2.8 0l2.8 2.8c.8.8.8 2 0 2.8l-.9 1.1zM2 13.5V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2v1.5z"/></svg></div><h3>Website redesigns</h3><p>Turn a dated site into a modern one without losing your content, rankings or what already works.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19 7h-2.81c-.45-.8-1.07-1.5-1.82-2L16 3.41 14.59 2l-2.17 2.17a6 6 0 0 0-2.83 0L7.41 2 6 3.41 7.62 5c-.75.5-1.36 1.21-1.81 2H3v2h2.09c-.06.33-.09.66-.09 1v1H3v2h2v1c0 .34.03.67.09 1H3v2h2.81A6 6 0 0 0 13 19.65V19c0-2.54 1.61-4.8 4-5.65V13h2v-2h-2v-1c0-.34-.03-.67-.09-1H19zm-6 8H9v-2h4zm0-4H9V9h4zm4.75 11.16-2.75-3L16.16 18l1.59 1.59L21.34 16l1.16 1.41z"/></svg></div><h3>Bug fixing & maintenance</h3><p>Broken headers, misbehaving sections, plugin conflicts — fixed fast, then kept updated and healthy.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></div><h3>Migrations & hosting setup</h3><p>Move hosts or domains safely, set up hosting, SSL and email, with everything checked on the other side.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 16a3 3 0 0 1-3-3c0-1.12.61-2.1 1.5-2.61l9.71-5.62-5.53 9.58c-.5.98-1.51 1.65-2.68 1.65m0-13c1.81 0 3.5.5 4.97 1.32l-2.1 1.21C14 5.19 13 5 12 5a8 8 0 0 0-8 8c0 2.21.89 4.21 2.34 5.65h.01c.39.39.39 1.02 0 1.41s-1.03.39-1.42.01A9.97 9.97 0 0 1 2 13 10 10 0 0 1 12 3m10 10c0 2.76-1.12 5.26-2.93 7.07-.39.38-1.02.38-1.41-.01a.996.996 0 0 1 0-1.41A7.95 7.95 0 0 0 20 13c0-1-.19-2-.54-2.9L20.67 8C21.5 9.5 22 11.18 22 13"/></svg></div><h3>Speed & security</h3><p>Faster load times, image and caching optimisation, backups and security hardening for peace of mind.</p></div>
+        <div class="card tilt reveal"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 12c2.5 0 4.5 2 4.5 4.5 0 .88-.25 1.71-.69 2.4l3.08 3.1L21 23.39l-3.12-3.07c-.69.43-1.51.68-2.38.68-2.5 0-4.5-2-4.5-4.5s2-4.5 4.5-4.5m0 2a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5M19 8H5v11h4.5c.31.75.76 1.42 1.31 2H5a2 2 0 0 1-2-2V5c0-1.11.89-2 2-2h1V1h2v2h8V1h2v2h1a2 2 0 0 1 2 2v8.03c-.5-.81-1.2-1.49-2-2.03z"/></svg></div><h3>SEO, bookings & memberships</h3><p>SEO-ready structure and local pages, plus booking, membership and form features for studios and clinics.</p></div>
       </div>
       <div class="growth" id="marketing">
         <div class="gj-head reveal">
@@ -326,7 +331,7 @@
         </div>
         <div class="gj-foot reveal">
           <p>Not sure where to start? I'll look at your site and tell you which step will bring the quickest wins.</p>
-          <a href="#contact" class="btn plan-btn" data-service="Digital marketing" data-plan="Digital Marketing">Plan my growth</a>
+          <a href="#contact" class="btn plan-btn magnetic" data-service="Digital marketing" data-plan="Digital Marketing">Plan my growth</a>
         </div>
       </div>
     </section>
@@ -354,7 +359,7 @@
           <div class="price"><small>Starting at</small><div class="amount" data-price="250" data-per=""><span class="old">$250</span><b>$200</b><i></i></div><span class="deal-pill" data-offer>Holiday −20%</span></div>
           <p class="timeline">⏱ 1 week</p>
           <ul><li>Custom one-page design</li><li>Lead form or booking button</li><li>Mobile-first & fast-loading</li><li>Basic on-page SEO</li><li>WhatsApp / email integration</li></ul>
-          <a href="#contact" class="btn btn-ghost plan-btn" data-service="Landing page" data-plan="Landing Page">Choose Landing Page</a>
+          <a href="#contact" class="btn btn-ghost plan-btn magnetic" data-service="Landing page" data-plan="Landing Page">Choose Landing Page</a>
         </div>
         <div class="plan reveal popular">
           <span class="badge">Most popular</span>
@@ -363,7 +368,7 @@
           <div class="price"><small>Starting at</small><div class="amount" data-price="500" data-per=""><span class="old">$500</span><b>$400</b><i></i></div><span class="deal-pill" data-offer>Holiday −20%</span></div>
           <p class="timeline">⏱ 2–3 weeks</p>
           <ul><li>5–8 custom pages</li><li>Elementor build you can edit</li><li>Contact & quote forms</li><li>Local SEO & Google-ready setup</li><li>Speed & security setup</li><li>Walkthrough video on editing</li></ul>
-          <a href="#contact" class="btn plan-btn" data-service="New WordPress website" data-plan="Business Website">Choose Business Website</a>
+          <a href="#contact" class="btn plan-btn magnetic" data-service="New WordPress website" data-plan="Business Website">Choose Business Website</a>
         </div>
         <div class="plan reveal">
           
@@ -372,7 +377,7 @@
           <div class="price"><small>Starting at</small><div class="amount" data-price="900" data-per=""><span class="old">$900</span><b>$720</b><i></i></div><span class="deal-pill" data-offer>Holiday −20%</span></div>
           <p class="timeline">⏱ Scoped per project</p>
           <ul><li>Everything in Business Website</li><li>WooCommerce store setup</li><li>Bookings, memberships or multilingual</li><li>Payment & shipping setup</li><li>Migration from your old site</li><li>Priority support</li></ul>
-          <a href="#contact" class="btn btn-ghost plan-btn" data-service="WooCommerce / e-commerce" data-plan="E-commerce & Advanced">Choose E-commerce</a>
+          <a href="#contact" class="btn btn-ghost plan-btn magnetic" data-service="WooCommerce / e-commerce" data-plan="E-commerce & Advanced">Choose E-commerce</a>
         </div>
         <div class="plan reveal">
           
@@ -381,7 +386,7 @@
           <div class="price"><small>Starting at</small><div class="amount" data-price="49" data-per="/month"><b>$49</b><i>/month</i></div></div>
           <p class="timeline">⏱ Cancel anytime</p>
           <ul><li>Plugin, theme & core updates</li><li>Daily backups</li><li>Security & uptime monitoring</li><li>Monthly speed check</li><li>Small monthly edits included</li></ul>
-          <a href="#contact" class="btn btn-ghost plan-btn" data-service="Website care plan" data-plan="Website Care">Choose Website Care</a>
+          <a href="#contact" class="btn btn-ghost plan-btn magnetic" data-service="Website care plan" data-plan="Website Care">Choose Website Care</a>
         </div>
       </div>
       <div class="pay-notes reveal">
@@ -404,8 +409,8 @@
         <p>I studied Theatre Arts, so I think about a website the way a director thinks about a stage: what the audience sees first, where their eyes go next, and how the scene ends — with them reaching out to you.</p>
         <p>I work remotely with clients worldwide, communicate clearly, and deliver what I promise.</p>
         <div class="cta-row">
-          <a href="#contact" class="btn">Let's work together</a>
-          <a href="https://www.upwork.com/freelancers/~01ebf55bd76ff2011d" target="_blank" rel="noopener" class="btn btn-ghost">Upwork profile ↗</a>
+          <a href="#contact" class="btn magnetic">Let's work together</a>
+          <a href="https://www.upwork.com/freelancers/~01ebf55bd76ff2011d" target="_blank" rel="noopener" class="btn btn-ghost magnetic">Upwork profile ↗</a>
         </div>
       </div>
     </section>
@@ -427,6 +432,7 @@
     <!-- CONTACT -->
     <section class="contact wrap" id="contact">
       <div class="contact-box reveal">
+        <canvas id="contactGlow" aria-hidden="true"></canvas>
         <p class="eyebrow">Let's talk</p>
         <h2>Got a site to build, redesign or fix?</h2>
         <p class="muted">Fill in the form, book a free call, or message me directly — I usually reply within a few hours.</p>
@@ -466,7 +472,7 @@
             <label class="field"><span>Website link <small>(optional)</small></span><input name="website" type="url" placeholder="https://yoursite.com" /></label>
             <label class="field"><span>Tell me about your project</span><textarea name="message" rows="5" required placeholder="What do you want to build or fix? Any deadline?"></textarea></label>
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <button type="submit" class="btn submit"><span class="label">Send message</span><span class="spinner" aria-hidden="true"></span></button>
+            <button type="submit" class="btn submit magnetic"><span class="label">Send message</span><span class="spinner" aria-hidden="true"></span></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
           <div class="contact-side">
@@ -478,13 +484,13 @@
               
             </a>
             <div class="contact-links">
-          <a class="contact-card" id="waLink" target="_blank" rel="noopener">
+          <a class="contact-card magnetic" id="waLink" target="_blank" rel="noopener">
             <span class="ci"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52s.198-.298.298-.497c.099-.198.05-.371-.025-.52s-.669-1.612-.916-2.207c-.242-.579-.487-.5-.669-.51a13 13 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074s2.096 3.2 5.077 4.487c.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413s.248-1.289.173-1.413c-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.82 9.82 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.82 11.82 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.9 11.9 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413"/></svg></span><span><b>WhatsApp</b><small>Quickest reply</small></span>
           </a>
-          <a class="contact-card" id="mailLink">
+          <a class="contact-card magnetic" id="mailLink">
             <span class="ci"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457"/></svg></span><span><b>Email</b><small id="mailText">Send a brief</small></span>
           </a>
-          <a class="contact-card" href="https://www.upwork.com/freelancers/~01ebf55bd76ff2011d" target="_blank" rel="noopener">
+          <a class="contact-card magnetic" href="https://www.upwork.com/freelancers/~01ebf55bd76ff2011d" target="_blank" rel="noopener">
             <span class="ci"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14A800" d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06a2.705 2.705 0 0 1 2.703 2.703 2.707 2.707 0 0 1-2.704 2.702m0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112a2.55 2.55 0 0 1-2.547 2.548 2.55 2.55 0 0 1-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439"/></svg></span><span><b>Upwork</b><small>Hire me securely</small></span>
           </a>
             </div>
@@ -540,9 +546,10 @@
 
       <div class="ft-bottom">
         <p>© <span id="year"></span> Clinton Nnoshiri. All rights reserved.</p>
-        <a href="#top" class="to-top" aria-label="Back to top">↑</a>
+        <a href="#top" class="to-top magnetic" aria-label="Back to top">↑</a>
       </div>
     </div>
+    <div class="ft-word" aria-hidden="true">CLINTON</div>
   </footer>
 
   <script src="/main.js"></script>
