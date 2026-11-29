@@ -610,3 +610,58 @@ body.has-bar{--bar:42px}
   .layer,.reveal{opacity:1!important;transform:none!important;filter:none!important}
   .split .w>span{transform:none!important}
 }
+
+/* ===== growth journey: original layout, new colours ===== */
+.plan .plan-btn{width:100%}
+.plan-btn{width:auto}
+.gj-foot .plan-btn{flex:none}
+.gj-track{grid-template-columns:repeat(4,1fr);gap:22px}
+.gj-line{display:block;left:8%;right:8%;top:24px;width:84%;height:20px}
+.gj-line path{stroke:rgba(27,108,138,.45);stroke-width:2;stroke-dasharray:8 10}
+.gj-step{text-align:center;padding:0 6px}
+.gj-node{width:68px;height:68px;margin:0 auto 22px;background:var(--paper);border:2px solid rgba(27,108,138,.5);box-shadow:0 0 0 8px var(--paper)}
+.gj-node::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--accent);opacity:.12;transition:opacity .4s}
+.gj-node span{position:relative;font:600 1.25rem var(--serif);color:var(--accent);transition:color .3s}
+.gj-step:hover .gj-node{background:var(--paper)}
+.gj-step:hover .gj-node::before{opacity:1}
+.gj-step:hover .gj-node span{color:#fff}
+@keyframes nodePulse{0%{box-shadow:0 0 0 8px var(--paper),0 0 0 8px rgba(27,108,138,.45)}100%{box-shadow:0 0 0 8px var(--paper),0 0 0 26px rgba(27,108,138,0)}}
+.gj-step h4{font-size:1.2rem;margin-bottom:10px}
+.gj-step p{margin-bottom:16px}
+.gj-tags{justify-content:center}
+.gj-tags span{color:var(--accent-ink);background:var(--accent-soft);border:1px solid rgba(27,108,138,.22);border-radius:999px;padding:4px 10px}
+.gj-foot{margin-top:46px;border:1px dashed rgba(27,108,138,.45);background:var(--white)}
+@media (max-width:1000px){
+  .gj-track{grid-template-columns:1fr;gap:0}
+  .gj-line{display:none}
+  .gj-track::before{content:"";position:absolute;left:33px;top:40px;bottom:70px;border-left:2px dashed rgba(27,108,138,.4)}
+  .gj-step{display:grid;grid-template-columns:68px 1fr;column-gap:20px;text-align:left;padding:0 0 30px}
+  .gj-node{grid-row:span 3;margin:0}
+  .gj-tags{justify-content:flex-start}
+}
+
+/* ===== growth journey: original layout, new colours ===== */
+.gj-head{max-width:920px;margin-bottom:46px}
+.gj-track{gap:22px}
+.gj-line{left:8%;right:8%;top:24px;width:84%;height:20px}
+.gj-line path{stroke:rgba(27,108,138,.45);stroke-dasharray:8 10}
+.gj-step{text-align:center;padding:0 6px}
+.gj-node{width:68px;height:68px;margin:0 auto 22px;background:var(--paper);border:2px solid rgba(27,108,138,.45);box-shadow:0 0 0 8px var(--paper)}
+.gj-node::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--accent);opacity:.12;transition:opacity .4s}
+.gj-node span{position:relative;font:600 1.2rem var(--serif);color:var(--accent);transition:color .3s}
+.gj-step:hover .gj-node{background:var(--paper)}
+.gj-step:hover .gj-node::before{opacity:1}
+.gj-step:hover .gj-node span{color:#fff}
+.gj-step h4{font-size:1.2rem;margin-bottom:10px}
+.gj-tags{justify-content:center}
+.gj-tags span{border-radius:999px;color:var(--accent-ink);background:var(--accent-soft);border-color:rgba(27,108,138,.2)}
+.gj-foot{margin-top:46px;padding:26px 30px;border-radius:16px;background:var(--white);border:1px dashed rgba(27,108,138,.4)}
+.gj-foot .plan-btn{width:auto;flex:none}
+@media (max-width:1000px){
+  .gj-track{grid-template-columns:1fr;gap:0}
+  .gj-line{display:none}
+  .gj-track::before{content:"";position:absolute;left:33px;top:40px;bottom:70px;border-left:2px dashed rgba(27,108,138,.35)}
+  .gj-step{display:grid;grid-template-columns:68px 1fr;column-gap:20px;text-align:left;padding:0 0 30px}
+  .gj-node{grid-row:span 3;margin:0}
+  .gj-tags{justify-content:flex-start}
+}
