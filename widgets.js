@@ -195,7 +195,7 @@
     marketing: () => botSay([
       "On the marketing side, Clinton offers SEO & local SEO, Google Business Profile setup, Klaviyo email flows, CRM & automation (HubSpot, GoHighLevel, Zoho, Pipedrive, Zapier) and seasonal campaigns & AI video ads. 📈",
     ], [ A.book, A.msg, A.menu ]),
-    about: () => botSay("Clinton Nnoshiri is a WordPress developer with <b>5+ years</b> of experience, working remotely with clients worldwide. He studied Theatre Arts — so he designs sites like a stage: clear, engaging, and built to make visitors act. 🎭", [ A.book, { label: "🖼 See his work", run: R.work } ]),
+    about: () => botSay("Clinton Nnoshiri is a WordPress developer with <b>3+ years</b> of experience, working remotely with clients worldwide. He studied Theatre Arts — so he designs sites like a stage: clear, engaging, and built to make visitors act. 🎭", [ A.book, { label: "🖼 See his work", run: R.work } ]),
     payment: () => botSay("You get a fixed quote first, then pay in milestones — by invoice, or through <b>Upwork</b> if you'd like payment protection. 🔒", [ { label: "💲 Pricing", run: R.pricing }, A.book ]),
     contact: () => botSay("The fastest ways to reach Clinton:", [ A.wa, A.book, A.msg ]),
     hi: () => botSay("Hey there! 👋 What can I help you with today?", MENU),
