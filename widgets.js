@@ -17,11 +17,30 @@
   const pop = document.createElement("div");
   pop.className = "hp-overlay";
   pop.hidden = true;
+  // Simple flat Christmas tree (SVG) used around the offer popup
+  const tree = (cls, hue = "#1F6B45", dark = "#174F34") => `
+    <svg class="hp-tree ${cls}" viewBox="0 0 120 170" aria-hidden="true">
+      <rect x="53" y="140" width="14" height="22" rx="2" fill="#6B4A2E"/>
+      <path d="M60 22 L102 82 H18 Z" fill="${hue}"/>
+      <path d="M60 52 L110 118 H10 Z" fill="${dark}"/>
+      <path d="M60 80 L116 148 H4 Z" fill="${hue}"/>
+      <path d="M38 76 Q60 88 84 72" stroke="#E8C66A" stroke-width="2" fill="none" opacity=".9"/>
+      <path d="M26 112 Q60 128 96 106" stroke="#E8C66A" stroke-width="2" fill="none" opacity=".9"/>
+      <circle class="orn" cx="46" cy="70" r="4.5" fill="#C8352B"/>
+      <circle class="orn o2" cx="76" cy="96" r="4.5" fill="#E8C66A"/>
+      <circle class="orn" cx="40" cy="128" r="5" fill="#C8352B"/>
+      <circle class="orn o2" cx="84" cy="132" r="5" fill="#9FD0E0"/>
+      <circle class="orn o3" cx="62" cy="114" r="4" fill="#F4F1E8"/>
+      <path class="star" d="M60 6 l4.2 9 9.8 1.2 -7.2 6.6 2 9.6 -8.8-4.9 -8.8 4.9 2-9.6 -7.2-6.6 9.8-1.2z" fill="#F2C94C"/>
+    </svg>`;
   pop.innerHTML = `
+    <div class="hp-scene">
+    ${tree("t-left")}${tree("t-right", "#24794F", "#1A5A3A")}${tree("t-small", "#1F6B45", "#174F34")}
     <div class="hp-modal" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
       <button class="hp-close" aria-label="Close">×</button>
       <div class="hp-glow" aria-hidden="true"></div>
       <span class="hp-tag">Christmas sale</span>
+      <div class="hp-ribbon" aria-hidden="true"></div>
       <h2 id="hpTitle"><span class="hp-big">25% OFF</span> every website package</h2>
       <p>Plus a <b>free website audit</b> when you book a call. Book before 31 December to lock in your Christmas discount.</p>
       <div class="hp-clock" aria-label="Time left"><div><b data-u="d">00</b><span>days</span></div><div><b data-u="h">00</b><span>hrs</span></div><div><b data-u="m">00</b><span>min</span></div><div><b data-u="s">00</b><span>sec</span></div></div>
@@ -30,6 +49,7 @@
         <button class="btn btn-ghost hp-audit">Book free audit</button>
       </div>
       <button class="hp-later">No thanks, maybe later</button>
+    </div>
     </div>`;
   document.body.appendChild(pop);
 
