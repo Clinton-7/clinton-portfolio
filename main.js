@@ -240,6 +240,39 @@ addEventListener("scroll", () => {
 }, { passive: true });
 
 
+/* ---------- Christmas season (1 Dec – 6 Jan): quiet snowfall in the hero ---------- */
+(function christmas() {
+  const now = new Date(), m = now.getMonth(), d = now.getDate();
+  if (!(m === 11 || (m === 0 && d <= 6))) return;
+  document.body.classList.add("xmas");
+  if (reduced) return;
+  const hero = $("#hero"), c = document.createElement("canvas");
+  c.className = "snowfall"; c.setAttribute("aria-hidden", "true");
+  hero.appendChild(c);
+  const ctx = c.getContext("2d"), DPR = Math.min(devicePixelRatio || 1, 2);
+  let W, H, flakes = [], visible = true;
+  function size() {
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * DPR; c.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.round(Math.min(55, W / 26));
+    flakes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .6, s: Math.random() * .35 + .15, w: Math.random() * Math.PI * 2, a: Math.random() * .45 + .25 }));
+  }
+  size(); addEventListener("resize", size);
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(hero);
+  (function frame() {
+    if (visible) {
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.s; f.w += .01; f.x += Math.sin(f.w) * .25;
+        if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
+        ctx.globalAlpha = f.a; ctx.fillStyle = "#fff";
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+
 /* ---------- cursor glow ---------- */
 const glow = $(".cursor-glow");
 if (glow && !isTouch) addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });

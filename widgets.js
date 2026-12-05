@@ -231,7 +231,7 @@
 
   function greet() {
     botSay([
-      "Hi! 👋 I'm Clinton's assistant.",
+      document.body.classList.contains("xmas") ? "Hi, and Merry Christmas! 🎄 I'm Clinton's assistant." : "Hi! 👋 I'm Clinton's assistant.",
       offerOn() ? "Clinton builds and fixes WordPress websites that bring in customers — and right now there's <b>25% off every package for Christmas</b> 🎄. What can I help you with?" : "Clinton builds and fixes WordPress websites that bring in customers. What can I help you with?",
     ], MENU);
   }

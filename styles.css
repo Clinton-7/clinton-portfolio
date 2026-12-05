@@ -677,3 +677,10 @@ body.has-bar{--bar:42px}
 .deal-pill{color:var(--xmas);background:var(--xmas-soft)}
 .plan.popular .deal-pill{color:#fff;background:var(--xmas)}
 @media (prefers-reduced-motion:reduce){.promo-bar::after{animation:none}}
+
+/* ===== Christmas season (body.xmas, 1 Dec – 6 Jan) ===== */
+.snowfall{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.xmas-note{display:none}
+.xmas .xmas-note{display:block;color:#C5D1DB}
+.xmas .xmas-note::before{content:"❄";margin-right:8px;color:#8FC3D6}
+.xmas .ft-bottom{flex-wrap:wrap}
