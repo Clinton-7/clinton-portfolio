@@ -9,6 +9,7 @@ const CONFIG = {
 };
 
 const PROJECTS = [
+  { name: "Sean Daly Painting — San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests." },
   { name: "Ayadi — London MedSpa & Laser Clinic", url: "https://ayaditherapy.com/", cats: ["business"], tags: ["Elementor", "On-page SEO"], text: "Full Elementor build for a London medspa and laser clinic, with on-page SEO so treatments are easy to find." },
   { name: "Revolution Beauty", url: "https://www.revolutionbeauty.com/", cats: ["ecommerce", "redesign"], tags: ["WooCommerce", "Redesign"], text: "WooCommerce redesign for a beauty e-commerce store — product-first layouts that look premium on every device." },
   { name: "Headmasters Salons", url: "https://www.headmasters.com/", cats: ["business", "care"], tags: ["Development", "Migration"], text: "Development work and a full website migration for a salon group, moved safely with everything working on the other side." },
