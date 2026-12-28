@@ -1,5 +1,5 @@
 /* =========================================================
-   Clinton Nnoshiri — portfolio
+   Clinton Nnoshiri: portfolio
    Calm, professional theme: cool paper, deep navy, one steel-blue accent.
    ========================================================= */
 :root{
@@ -460,7 +460,7 @@ body.has-bar{--bar:42px}
 }
 
 /* =========================================================
-   Motion — restored effects, recoloured for the navy / steel-blue palette
+   Motion: restored effects, recoloured for the navy / steel-blue palette
    ========================================================= */
 :root{--ease:cubic-bezier(.2,.8,.2,1)}
 

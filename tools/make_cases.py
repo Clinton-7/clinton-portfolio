@@ -125,9 +125,9 @@ cases = {
 "cleaning-company-website-london": dict(
   title="Cleaning Company Website Redesign & Local SEO, London | Case Study | Clinton Nnoshiri",
   meta="How I redesigned the website for Unite Clean, a home and office cleaning company in South London, and set up local SEO so more nearby customers find and book them.",
-  og_title="Cleaning Company Website & Local SEO, London — Case Study",
+  og_title="Cleaning Company Website & Local SEO, London | Case Study",
   og_desc="A clearer website and local SEO for a South London cleaning company that wasn't getting enough bookings.",
-  h1_seo="Cleaning Company Website Redesign & Local SEO — London",
+  h1_seo="Cleaning Company Website Redesign & Local SEO in London",
   eyebrow="Case study · Redesign and local SEO",
   h1="Turning a cleaning company’s website into a booking machine",
   lead="Unite Clean is a home and small-office cleaning company covering South-East and South-West London. They had a website, but it wasn’t bringing in many bookings. I redesigned it to make booking simple and set up local SEO so people searching for cleaners nearby can find them.",
@@ -156,9 +156,9 @@ cases = {
 "painting-contractor-san-francisco": dict(
   title="Painting Contractor Website, San Francisco | Case Study | Clinton Nnoshiri",
   meta="How I built the website for Sean Daly Painting, a licensed painting contractor in San Francisco: services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests.",
-  og_title="Painting Contractor Website, San Francisco — Case Study",
+  og_title="Painting Contractor Website, San Francisco | Case Study",
   og_desc="A WordPress and Elementor website for a licensed San Francisco painting contractor, built to win local quotes.",
-  h1_seo="Painting Contractor Website — San Francisco",
+  h1_seo="Painting Contractor Website in San Francisco",
   eyebrow="Case study · Website build",
   h1="A painting contractor website built to win local quotes",
   lead="Sean Daly Painting is a licensed painting contractor working on homes and businesses across the San Francisco Bay Area since 2004. I built their website in WordPress and Elementor to show the quality of their work and make it easy for local homeowners to ask for a free quote.",

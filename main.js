@@ -9,16 +9,16 @@ const CONFIG = {
 };
 
 const PROJECTS = [
-  { name: "Residential Garage Door Repair — Minnesota", url: "https://residentialgaragedoorrepairllc.com/", cats: ["business", "redesign"], tags: ["Redesign", "Town pages", "Google Business Profile"], text: "Full website redesign for a garage door company in Rogers, MN: clearer homepage, service and town pages, upfront pricing and online booking, plus ongoing Google Business Profile management.", caseStudy: "/work/garage-door-repair-minnesota/" },
-  { name: "Sean Daly Painting — San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests.", caseStudy: "/work/painting-contractor-san-francisco/" },
-  { name: "Ayadi — London MedSpa & Laser Clinic", url: "https://ayaditherapy.com/", cats: ["business"], tags: ["Elementor", "On-page SEO"], text: "Full Elementor build for a London medspa and laser clinic, with on-page SEO so treatments are easy to find." },
-  { name: "Revolution Beauty", url: "https://www.revolutionbeauty.com/", cats: ["ecommerce", "redesign"], tags: ["WooCommerce", "Redesign"], text: "WooCommerce redesign for a beauty e-commerce store — product-first layouts that look premium on every device." },
+  { name: "Residential Garage Door Repair, Minnesota", url: "https://residentialgaragedoorrepairllc.com/", cats: ["business", "redesign"], tags: ["Redesign", "Town pages", "Google Business Profile"], text: "Full website redesign for a garage door company in Rogers, MN: clearer homepage, service and town pages, upfront pricing and online booking, plus ongoing Google Business Profile management.", caseStudy: "/work/garage-door-repair-minnesota/" },
+  { name: "Sean Daly Painting, San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests.", caseStudy: "/work/painting-contractor-san-francisco/" },
+  { name: "Ayadi: London MedSpa & Laser Clinic", url: "https://ayaditherapy.com/", cats: ["business"], tags: ["Elementor", "On-page SEO"], text: "Full Elementor build for a London medspa and laser clinic, with on-page SEO so treatments are easy to find." },
+  { name: "Revolution Beauty", url: "https://www.revolutionbeauty.com/", cats: ["ecommerce", "redesign"], tags: ["WooCommerce", "Redesign"], text: "WooCommerce redesign for a beauty e-commerce store, with product-first layouts that look premium on every device." },
   { name: "Headmasters Salons", url: "https://www.headmasters.com/", cats: ["business", "care"], tags: ["Development", "Migration"], text: "Development work and a full website migration for a salon group, moved safely with everything working on the other side." },
-  { name: "Rosy — Boutique Fitness Studio", url: "https://rosy-longevity.club/", cats: ["business"], tags: ["Bookings", "Memberships", "SEO"], text: "Class booking, memberships and SEO for a boutique fitness studio." },
+  { name: "Rosy: Boutique Fitness Studio", url: "https://rosy-longevity.club/", cats: ["business"], tags: ["Bookings", "Memberships", "SEO"], text: "Class booking, memberships and SEO for a boutique fitness studio." },
   { name: "Sunny Days Electrical", url: "https://sunnydayselectrical.com.au/", cats: ["care"], tags: ["Bug fixing", "Maintenance"], text: "Ongoing bug fixing and maintenance for an Australian electrical contractor." },
-  { name: "Scott Nelson Electric — Illinois", url: "https://ilelectrician.com/", cats: ["business"], tags: ["Elementor", "Service areas"], text: "Elementor build for a US electrician, with service-area pages and free-estimate requests to bring in local jobs." },
-  { name: "Swedencare UK — Pet Health", url: "https://uk.swedencare.com/", cats: ["ecommerce", "redesign"], tags: ["E-commerce", "Redesign"], text: "E-commerce redesign for a pet health and supplements store." },
-  { name: "Xpress Logistic", url: "https://www.xpresslogistic.co.uk/", cats: ["business", "redesign"], tags: ["Redesign"], text: "Redesign for a UK air cargo and logistics company — clearer services, stronger credibility." },
+  { name: "Scott Nelson Electric, Illinois", url: "https://ilelectrician.com/", cats: ["business"], tags: ["Elementor", "Service areas"], text: "Elementor build for a US electrician, with service-area pages and free-estimate requests to bring in local jobs." },
+  { name: "Swedencare UK: Pet Health", url: "https://uk.swedencare.com/", cats: ["ecommerce", "redesign"], tags: ["E-commerce", "Redesign"], text: "E-commerce redesign for a pet health and supplements store." },
+  { name: "Xpress Logistic", url: "https://www.xpresslogistic.co.uk/", cats: ["business", "redesign"], tags: ["Redesign"], text: "Redesign for a UK air cargo and logistics company: clearer services, stronger credibility." },
   { name: "Verdantas", url: "https://www.verdantas.com/", cats: ["business"], tags: ["Development"], text: "Development work for an engineering and environmental consulting firm." },
   { name: "Prime Home Trends", url: "https://primehometrends.ca/", cats: ["business"], tags: ["Web design"], text: "Website design for a tile, flooring and wall-panel showroom in Mississauga, Canada." },
   { name: "Unite Clean", url: "https://uniteclean.co.uk/", cats: ["business", "redesign"], tags: ["Redesign", "Local SEO"], text: "Website redesign and local SEO for a South London cleaning company that now gets noticeably more enquiries.", caseStudy: "/work/cleaning-company-website-london/" },
@@ -31,7 +31,7 @@ const REVIEWS = [
   { text: "Clinton did a great job updating my WordPress service page. He followed my instructions, and completed the work quickly. I'm happy with the result.", job: "WordPress service page update" },
 ];
 
-// Countries served — code is the 2-letter country code (used for the flag image)
+// Countries served. Code is the 2-letter country code (used for the flag image)
 const COUNTRIES = [
   { code: "gb", name: "United Kingdom" },
   { code: "us", name: "United States" },
@@ -42,7 +42,7 @@ const COUNTRIES = [
   { code: "nl", name: "Netherlands" },
 ];
 
-// Christmas sale — ends automatically at this date/time (Lagos time)
+// Christmas sale: ends automatically at this date/time (Lagos time)
 const OFFER = { ends: "2026-12-31T23:59:59+01:00", discount: 0.25 };
 
 /* ========================================================= */
@@ -154,7 +154,7 @@ function loadShot(img, src, onReady, tries = 0) {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           Name: data.name, Email: data.email, Service: data.service,
-          Budget: data.budget || "Not sure yet", Website: data.website || "—", Message: data.message,
+          Budget: data.budget || "Not sure yet", Website: data.website || "None given", Message: data.message,
           _replyto: data.email, _subject: `New project enquiry from ${data.name}`, _template: "table", _captcha: "false",
         }),
       });
@@ -168,7 +168,7 @@ function loadShot(img, src, onReady, tries = 0) {
       console.warn("Form not sent:", err && err.message);
       label.textContent = "Send message";
       // Never lose the lead: offer to send the same message on WhatsApp in one tap
-      const text = `Hi Clinton, I'm ${data.name} (${data.email}).\nService: ${data.service}\nBudget: ${data.budget || "Not sure yet"}\nWebsite: ${data.website || "—"}\n\n${data.message}`;
+      const text = `Hi Clinton, I'm ${data.name} (${data.email}).\nService: ${data.service}\nBudget: ${data.budget || "Not sure yet"}\nWebsite: ${data.website || "None given"}\n\n${data.message}`;
       status.className = "form-status err";
       status.innerHTML = `Sorry, the form couldn't send just now. <a class="form-wa" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}">Send this message on WhatsApp instead</a>`;
     } finally {

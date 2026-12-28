@@ -71,7 +71,7 @@ def strip_head(s):  # drop a section's own heading block (the page hero replaces
     return re.sub(r'\s*<div class="section-head reveal">.*?</div>\n', "\n", s, count=1, flags=re.S)
 
 PAGES = {
- "work": dict(title="Work — WordPress Websites I’ve Built | Clinton Nnoshiri", active="Work",
+ "work": dict(title="Work: WordPress Websites I’ve Built | Clinton Nnoshiri", active="Work",
    desc="Selected WordPress and Elementor websites I’ve built and redesigned for businesses in the UK, US, Canada and Australia, with case studies.",
    hero=("Selected work","Websites I’ve built for real businesses","Live sites for trades, clinics, cleaners, salons, stores and more. Click any project to open it, or read the case studies to see how I solved each client’s problem."),
    body=lambda: strip_head(sec["WORK"]) + CASES + sec["STATS"]),
@@ -79,15 +79,15 @@ PAGES = {
    desc="WordPress design and development, landing pages, Elementor builds, WooCommerce, redesigns, fixes, migrations, speed, security, SEO and digital marketing.",
    hero=("Services","Everything your website needs, from build to growth","New WordPress sites, redesigns, fixes and ongoing care, plus the marketing that brings customers to your door."),
    body=lambda: strip_head(sec["SERVICES"]) + sec["PROBLEMS"] + sec["INDUSTRIES"]),
- "pricing": dict(title="Website Pricing — Landing Pages, Business Websites & Care Plans | Clinton Nnoshiri", active="Pricing",
+ "pricing": dict(title="Website Pricing: Landing Pages, Business Websites & Care Plans | Clinton Nnoshiri", active="Pricing",
    desc="Simple, upfront website pricing: landing pages, business websites, e-commerce builds and a monthly website care plan. Fixed-scope quote before any work.",
    hero=("Pricing","Simple packages. No surprises.","Prices are starting points. Every project gets a fixed-scope quote before any work begins, and you can pay in milestones."),
    body=lambda: strip_head(sec["PRICING"])),
- "about": dict(title="About Clinton Nnoshiri — WordPress & Elementor Developer", active="About",
+ "about": dict(title="About Clinton Nnoshiri, WordPress & Elementor Developer", active="About",
    desc="I’m Clinton Nnoshiri, a WordPress and Elementor developer working remotely with businesses in 7 countries. Read client reviews and how I work.",
    hero=("About me","Hi, I’m Clinton","A WordPress developer who builds websites that look great, load fast and bring in customers, for businesses in the UK, US, Canada, Australia and beyond."),
    body=lambda: sec["ABOUT"] + sec["STATS"] + sec["REVIEWS"]),
- "contact": dict(title="Contact Clinton Nnoshiri — Start a Website Project or Book a Call", active="",
+ "contact": dict(title="Contact Clinton Nnoshiri: Start a Website Project or Book a Call", active="",
    desc="Send a project brief, book a free 30-minute call, or message me on WhatsApp. I usually reply within a few hours.",
    hero=("Contact","Let’s talk about your website","Fill in the form, book a free call, or message me directly. I usually reply within a few hours."),
    body=lambda: sec["CONTACT"]),

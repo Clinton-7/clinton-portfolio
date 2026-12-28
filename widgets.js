@@ -174,7 +174,7 @@
 
   /* --- actions --- */
   const A = {
-    book: { label: "📅 Book a free call", run: () => { botSay("Opening Clinton's calendar — pick any time that suits you. 🙌", MENU); setTimeout(window.openCalendly, 900); } },
+    book: { label: "📅 Book a free call", run: () => { botSay("Opening Clinton's calendar. Pick any time that suits you. 🙌", MENU); setTimeout(window.openCalendly, 900); } },
     wa: { label: "💬 Chat on WhatsApp", run: () => { botSay("Opening WhatsApp so you can message Clinton directly…", MENU); setTimeout(() => window.open(waLink(), "_blank", "noopener"), 900); } },
     msg: { label: "✉️ Leave a message", run: () => startLead() },
     menu: { label: "↩ Main menu", run: () => botSay("What else can I help you with?", MENU) },
@@ -182,14 +182,14 @@
   const R = {
     services: () => botSay([
       "Clinton can help with:",
-      "• <b>WordPress websites</b> — design & development<br>• <b>Landing pages</b><br>• <b>Elementor builds</b><br>• <b>WooCommerce stores</b><br>• <b>Redesigns</b><br>• <b>Bug fixes, maintenance & migrations</b><br>• <b>Speed & security</b><br>• <b>SEO & digital marketing</b> — Google Business Profile, Klaviyo emails, CRM & automation",
+      "• <b>WordPress websites</b>: design & development<br>• <b>Landing pages</b><br>• <b>Elementor builds</b><br>• <b>WooCommerce stores</b><br>• <b>Redesigns</b><br>• <b>Bug fixes, maintenance & migrations</b><br>• <b>Speed & security</b><br>• <b>SEO & digital marketing</b>: Google Business Profile, Klaviyo emails, CRM & automation",
       "Which one are you interested in?",
     ], [ { label: "💲 Pricing", run: R.pricing }, { label: "📈 Digital marketing", run: R.marketing }, { label: "🛠 Fix my site", run: R.fix }, A.book ]),
     pricing: () => {
       const on = offerOn();
-      const rows = prices().map(p => `• <b>${p.name}</b> — ${p.per ? `$${p.now}${p.per}` : on ? `<s>$${p.base}</s> <b>$${p.now}</b>` : `from $${p.now}`}`).join("<br>");
+      const rows = prices().map(p => `• <b>${p.name}</b>: ${p.per ? `$${p.now}${p.per}` : on ? `<s>$${p.base}</s> <b>$${p.now}</b>` : `from $${p.now}`}`).join("<br>");
       botSay([
-        `Here are Clinton's packages${on ? " — with the <b>Christmas 25% off</b> already applied 🎉" : ""}:`,
+        `Here are Clinton's packages${on ? ", with the <b>Christmas 25% off</b> already applied 🎉" : ""}:`,
         rows,
         "These are starting prices. You'll get a fixed-scope quote before any work starts, and you can pay in milestones by invoice or through Upwork.",
       ], [ { label: "👀 See full packages", run: () => { goTo("#pricing"); botSay("Scrolled you to the packages 👇", MENU); } }, A.book, A.msg ]);
@@ -198,11 +198,11 @@
       if (!offerOn()) return botSay("There's no special offer running right now, but you can always book a free consultation call.", [A.book, A.menu]);
       botSay([
         "🎄 <b>Christmas sale:</b> 25% off every website package, plus a <b>free website audit</b> when you book a call.",
-        "It ends on <b>31 December</b> — book before then to lock in the discount.",
+        "It ends on <b>31 December</b>. Book before then to lock in the discount.",
       ], [ { label: "💲 Show discounted prices", run: R.pricing }, A.book, A.wa ]);
     },
     work: () => botSay([
-      "Clinton has worked with <b>50+ clients in 7 countries</b> — medspas, electricians, salons, fitness studios, logistics firms, charities and online stores.",
+      "Clinton has worked with <b>50+ clients in 7 countries</b>: medspas, electricians, salons, fitness studios, logistics firms, charities and online stores.",
       "You can scroll through live versions of his projects in the Work section.",
     ], [ { label: "🖼 Show me the work", run: () => { goTo("#work"); botSay("Here you go 👇 Hover a project to scroll through the live site.", MENU); } }, A.book ]),
     process: () => botSay([
@@ -210,19 +210,19 @@
       "Typical timelines: a landing page in about <b>1 week</b>, a business website in <b>2–3 weeks</b>. Bigger builds are scoped per project.",
     ], [ A.book, { label: "💲 Pricing", run: R.pricing }, A.menu ]),
     fix: () => botSay([
-      "Clinton fixes broken layouts, mobile issues, slow pages, contact forms that stopped working, plugin conflicts and failed updates — usually fast. 🔧",
+      "Clinton fixes broken layouts, mobile issues, slow pages, contact forms that stopped working, plugin conflicts and failed updates, usually fast. 🔧",
       "Tell him what's wrong and share your site link:",
     ], [ A.wa, A.msg, A.book ]),
     marketing: () => botSay([
       "On the marketing side, Clinton offers SEO & local SEO, Google Business Profile setup, Klaviyo email flows, CRM & automation (HubSpot, GoHighLevel, Zoho, Pipedrive, Zapier) and seasonal campaigns & AI video ads. 📈",
     ], [ A.book, A.msg, A.menu ]),
-    about: () => botSay("Clinton Nnoshiri is a WordPress developer with <b>3+ years</b> of experience, working remotely with clients worldwide. He studied Theatre Arts — so he designs sites like a stage: clear, engaging, and built to make visitors act. 🎭", [ A.book, { label: "🖼 See his work", run: R.work } ]),
-    payment: () => botSay("You get a fixed quote first, then pay in milestones — by invoice, or through <b>Upwork</b> if you'd like payment protection. 🔒", [ { label: "💲 Pricing", run: R.pricing }, A.book ]),
+    about: () => botSay("Clinton Nnoshiri is a WordPress developer with <b>3+ years</b> of experience, working remotely with clients worldwide. He studied Theatre Arts, so he designs sites like a stage: clear, engaging, and built to make visitors act. 🎭", [ A.book, { label: "🖼 See his work", run: R.work } ]),
+    payment: () => botSay("You get a fixed quote first, then pay in milestones, by invoice, or through <b>Upwork</b> if you'd like payment protection. 🔒", [ { label: "💲 Pricing", run: R.pricing }, A.book ]),
     contact: () => botSay("The fastest ways to reach Clinton:", [ A.wa, A.book, A.msg ]),
     hi: () => botSay("Hey there! 👋 What can I help you with today?", MENU),
     thanks: () => botSay("You're welcome! 😊 Anything else?", MENU),
     unknown: () => botSay([
-      "Hmm, I'm not sure about that one — I'm a simple assistant. 🙈",
+      "Hmm, I'm not sure about that one. I'm a simple assistant. 🙈",
       "Clinton can answer it personally. Want to message him?",
     ], [ A.wa, A.msg, A.book, A.menu ]),
   };
@@ -253,7 +253,7 @@
   function greet() {
     botSay([
       document.body.classList.contains("xmas") ? "Hi, and Merry Christmas! 🎄 I'm Clinton's assistant." : "Hi! 👋 I'm Clinton's assistant.",
-      offerOn() ? "Clinton builds and fixes WordPress websites that bring in customers — and right now there's <b>25% off every package for Christmas</b> 🎄. What can I help you with?" : "Clinton builds and fixes WordPress websites that bring in customers. What can I help you with?",
+      offerOn() ? "Clinton builds and fixes WordPress websites that bring in customers, and right now there's <b>25% off every package for Christmas</b> 🎄. What can I help you with?" : "Clinton builds and fixes WordPress websites that bring in customers. What can I help you with?",
     ], MENU);
   }
 
@@ -262,7 +262,7 @@
   async function handleLead(text) {
     if (flow === "name") { lead.name = text; flow = "email"; return botSay(`Nice to meet you, ${esc(text.split(" ")[0])}! What's your email, so Clinton can reply?`, []); }
     if (flow === "email") {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return botSay("That email doesn't look quite right — could you check it?", []);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return botSay("That email doesn't look quite right. Could you check it?", []);
       lead.email = text; flow = "message"; return botSay("Great. What would you like help with? Include your website link if you have one.", []);
     }
     if (flow === "message") {
