@@ -10,7 +10,8 @@ module.exports = async (req, res) => {
   const q = req.query || {};
   let target;
   try { target = new URL(q.u); } catch (e) { res.statusCode = 400; return res.end("bad url"); }
-  if (!ALLOWED.has(target.hostname)) { res.statusCode = 403; return res.end("not allowed"); }
+  const wayback = target.hostname === "web.archive.org" && [...ALLOWED].some(h => target.pathname.includes("/" + h));
+  if (!ALLOWED.has(target.hostname) && !wayback) { res.statusCode = 403; return res.end("not allowed"); }
 
   const mobile = q.m === "1";
   const qs = mobile ? "vpw=414&vph=896&w=414&h=896" : `w=${Math.min(+q.w || 1280, 1280)}&h=${Math.min(+q.h || 960, 960)}`;
