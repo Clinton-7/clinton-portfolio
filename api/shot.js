@@ -3,7 +3,7 @@
 const ALLOWED = new Set([
   "ayaditherapy.com", "www.revolutionbeauty.com", "www.headmasters.com", "rosy-longevity.club",
   "sunnydayselectrical.com.au", "ilelectrician.com", "uk.swedencare.com", "www.xpresslogistic.co.uk",
-  "www.verdantas.com", "primehometrends.ca", "uniteclean.co.uk", "seandalypaintingsf.com",
+  "www.verdantas.com", "primehometrends.ca", "uniteclean.co.uk", "seandalypaintingsf.com", "residentialgaragedoorrepairllc.com",
 ]);
 
 module.exports = async (req, res) => {

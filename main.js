@@ -9,6 +9,7 @@ const CONFIG = {
 };
 
 const PROJECTS = [
+  { name: "Residential Garage Door Repair — Minnesota", url: "https://residentialgaragedoorrepairllc.com/", cats: ["business", "redesign"], tags: ["Redesign", "Town pages", "Google Business Profile"], text: "Full website redesign for a garage door company in Rogers, MN: clearer homepage, service and town pages, upfront pricing and online booking, plus ongoing Google Business Profile management." },
   { name: "Sean Daly Painting — San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests." },
   { name: "Ayadi — London MedSpa & Laser Clinic", url: "https://ayaditherapy.com/", cats: ["business"], tags: ["Elementor", "On-page SEO"], text: "Full Elementor build for a London medspa and laser clinic, with on-page SEO so treatments are easy to find." },
   { name: "Revolution Beauty", url: "https://www.revolutionbeauty.com/", cats: ["ecommerce", "redesign"], tags: ["WooCommerce", "Redesign"], text: "WooCommerce redesign for a beauty e-commerce store — product-first layouts that look premium on every device." },
