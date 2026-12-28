@@ -86,17 +86,17 @@ function loadShot(img, src, onReady, tries = 0) {
 /* ---------- contact links ---------- */
 (function contact() {
   const wa = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
-  $("#waLink").href = wa;
+  if ($("#waLink")) $("#waLink").href = wa;
   $$(".wa-btn").forEach(a => a.href = wa);
   $$(".mail-btn").forEach(a => a.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website project enquiry")}`);
-  $("#mailLink").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website project enquiry")}`;
-  $("#mailText").textContent = CONFIG.email;
-  $("#year").textContent = new Date().getFullYear();
+  if ($("#mailLink")) $("#mailLink").href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Website project enquiry")}`;
+  if ($("#mailText")) $("#mailText").textContent = CONFIG.email;
+  if ($("#year")) $("#year").textContent = new Date().getFullYear();
 })();
 
 /* ---------- Calendly ---------- */
 (function calendly() {
-  const triggers = [$("#calendlyBtn"), ...$$("[data-calendly]")];
+  const triggers = [$("#calendlyBtn"), ...$$("[data-calendly]")].filter(Boolean);
   window.openCalendly = () => document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
   if (!CONFIG.calendly) { triggers.forEach(t => t.hidden = true); return; }
   let loading;
@@ -127,7 +127,13 @@ function loadShot(img, src, onReady, tries = 0) {
 
 /* ---------- contact form (delivered by FormSubmit to CONFIG.email) ---------- */
 (function contactForm() {
-  const form = $("#contactForm"), status = $("#formStatus"), btn = $(".submit", form), label = $(".label", btn);
+  const form = $("#contactForm"); if (!form) return;
+  const status = $("#formStatus"), btn = $(".submit", form), label = $(".label", btn);
+  // pre-fill from a package / problem button clicked on another page
+  try {
+    const pre = JSON.parse(sessionStorage.getItem("prefill") || "null");
+    if (pre) { $("select[name=service]", form).value = pre.service || ""; $("textarea[name=message]", form).value = pre.message || ""; sessionStorage.removeItem("prefill"); }
+  } catch (e) {}
   const setStatus = (msg, cls = "") => { status.textContent = msg; status.className = "form-status " + cls; };
   form.addEventListener("input", e => e.target.closest(".field")?.classList.remove("invalid"));
   form.addEventListener("submit", async e => {
@@ -219,14 +225,22 @@ function loadShot(img, src, onReady, tries = 0) {
 /* ---------- problem cards: tap to flip on touch screens ---------- */
 $$(".problem").forEach(c => c.addEventListener("click", e => { if (!e.target.closest("a")) c.classList.toggle("flipped"); }));
 
-/* ---------- package buttons pre-fill the contact form ---------- */
-$$(".plan-btn").forEach(btn => btn.addEventListener("click", () => {
-  const form = $("#contactForm"), sel = $("select[name=service]", form), msg = $("textarea[name=message]", form);
-  sel.value = btn.dataset.service;
-  if (!msg.value.trim()) msg.value = btn.closest(".problem")
+/* ---------- package / problem buttons pre-fill the contact form (on this page or /contact/) ---------- */
+$$(".plan-btn").forEach(btn => btn.addEventListener("click", ev => {
+  const form = $("#contactForm");
+  const message = btn.closest(".problem")
     ? `Hi Clinton, my website has this problem: ${btn.closest(".problem").querySelector("h3").textContent}. Can you help? `
     : btn.dataset.plan === "Digital Marketing" ? "Hi Clinton, I'd like to know more about your digital marketing services. "
     : `Hi Clinton, I'm interested in the ${btn.dataset.plan} package.` + (Date.now() < new Date(OFFER.ends).getTime() ? " I'd like to claim the Christmas 25% discount." : "") + " ";
+  if (!form) {
+    ev.preventDefault();
+    try { sessionStorage.setItem("prefill", JSON.stringify({ service: btn.dataset.service, message })); } catch (e) {}
+    location.href = "/contact/";
+    return;
+  }
+  const sel = $("select[name=service]", form), msg = $("textarea[name=message]", form);
+  sel.value = btn.dataset.service;
+  if (!msg.value.trim()) msg.value = message;
   setTimeout(() => $("input[name=name]", form).focus({ preventScroll: true }), 900);
 }));
 
@@ -248,7 +262,8 @@ addEventListener("scroll", () => {
   if (!(m === 11 || (m === 0 && d <= 6))) return;
   document.body.classList.add("xmas");
   if (reduced) return;
-  const hero = $("#hero"), c = document.createElement("canvas");
+  const hero = $("#hero") || $(".page-hero"); if (!hero) return;
+  const c = document.createElement("canvas");
   c.className = "snowfall"; c.setAttribute("aria-hidden", "true");
   hero.appendChild(c);
   const ctx = c.getContext("2d"), DPR = Math.min(devicePixelRatio || 1, 2);
@@ -290,6 +305,7 @@ $$(".split").forEach(h => {
 /* ---------- HERO SLIDER ---------- */
 (function slider() {
   const slides = $$(".slide"), bars = $("#bars"), now = $("#slideNow");
+  if (!slides.length) return;
   const DURATION = 7000;
   let idx = 0, timer, startX = null;
 
@@ -414,7 +430,7 @@ function runTyper(el) {
 
 /* ---------- projects ---------- */
 function renderProjects() {
-  const grid = $("#projectGrid");
+  const grid = $("#projectGrid"); if (!grid) return;
   grid.innerHTML = PROJECTS.map((p, i) => `
     <article class="project reveal" data-cats="${p.cats.join(" ")}">
       <a class="shot" data-host="${new URL(p.url).hostname.replace(/^www\./, "")}" href="${p.url}" target="_blank" rel="noopener" aria-label="Visit ${p.name}">
@@ -451,12 +467,13 @@ function setFilter(f) {
 $$(".filter").forEach(b => b.addEventListener("click", () => setFilter(b.dataset.filter)));
 
 /* ---------- countries ---------- */
-$("#flags").innerHTML = COUNTRIES.map(c =>
+if ($("#flags")) $("#flags").innerHTML = COUNTRIES.map(c =>
   `<img src="https://flagcdn.com/${c.code}.svg" alt="${c.name}" title="${c.name}" width="26" height="18" loading="lazy" />`).join("");
 
 /* ---------- reviews carousel ---------- */
 (function reviews() {
   const track = $("#reviewTrack"), dots = $("#reviewDots");
+  if (!track) return;
   track.innerHTML = REVIEWS.map(r => `
     <div class="review"><blockquote>${r.text}
       <footer><span class="stars">★★★★★</span><span><b>Upwork client</b><small>${r.job}</small></span></footer>

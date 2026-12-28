@@ -10,7 +10,8 @@
     set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
   };
   const offerOn = () => Date.now() < new Date(OFFER.ends).getTime();
-  const goTo = sel => { const el = $(sel); if (el) el.scrollIntoView({ behavior: "smooth" }); };
+  const PAGES = { "#pricing": "/pricing/", "#work": "/work/", "#contact": "/contact/", "#services": "/services/", "#about": "/about/" };
+  const goTo = sel => { const el = $(sel); if (el) el.scrollIntoView({ behavior: "smooth" }); else if (PAGES[sel]) location.href = PAGES[sel]; };
   const waLink = () => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
 
   /* ---------------- HOLIDAY POPUP ---------------- */
