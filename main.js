@@ -10,7 +10,7 @@ const CONFIG = {
 
 const PROJECTS = [
   { name: "Residential Garage Door Repair — Minnesota", url: "https://residentialgaragedoorrepairllc.com/", cats: ["business", "redesign"], tags: ["Redesign", "Town pages", "Google Business Profile"], text: "Full website redesign for a garage door company in Rogers, MN: clearer homepage, service and town pages, upfront pricing and online booking, plus ongoing Google Business Profile management.", caseStudy: "/work/garage-door-repair-minnesota/" },
-  { name: "Sean Daly Painting — San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests." },
+  { name: "Sean Daly Painting — San Francisco", url: "https://seandalypaintingsf.com/", cats: ["business"], tags: ["Elementor", "Service areas", "Reviews"], text: "Elementor website for a licensed San Francisco painting contractor, with services, Bay Area service areas, before-and-after projects, Google reviews and free-quote requests.", caseStudy: "/work/painting-contractor-san-francisco/" },
   { name: "Ayadi — London MedSpa & Laser Clinic", url: "https://ayaditherapy.com/", cats: ["business"], tags: ["Elementor", "On-page SEO"], text: "Full Elementor build for a London medspa and laser clinic, with on-page SEO so treatments are easy to find." },
   { name: "Revolution Beauty", url: "https://www.revolutionbeauty.com/", cats: ["ecommerce", "redesign"], tags: ["WooCommerce", "Redesign"], text: "WooCommerce redesign for a beauty e-commerce store — product-first layouts that look premium on every device." },
   { name: "Headmasters Salons", url: "https://www.headmasters.com/", cats: ["business", "care"], tags: ["Development", "Migration"], text: "Development work and a full website migration for a salon group, moved safely with everything working on the other side." },
@@ -21,7 +21,7 @@ const PROJECTS = [
   { name: "Xpress Logistic", url: "https://www.xpresslogistic.co.uk/", cats: ["business", "redesign"], tags: ["Redesign"], text: "Redesign for a UK air cargo and logistics company — clearer services, stronger credibility." },
   { name: "Verdantas", url: "https://www.verdantas.com/", cats: ["business"], tags: ["Development"], text: "Development work for an engineering and environmental consulting firm." },
   { name: "Prime Home Trends", url: "https://primehometrends.ca/", cats: ["business"], tags: ["Web design"], text: "Website design for a tile, flooring and wall-panel showroom in Mississauga, Canada." },
-  { name: "Unite Clean", url: "https://uniteclean.co.uk/", cats: ["business"], tags: ["Web design"], text: "Website design for a London cleaning services company." },
+  { name: "Unite Clean", url: "https://uniteclean.co.uk/", cats: ["business", "redesign"], tags: ["Redesign", "Local SEO"], text: "Website redesign and local SEO for a South London cleaning company that now gets noticeably more enquiries.", caseStudy: "/work/cleaning-company-website-london/" },
 ];
 
 const REVIEWS = [

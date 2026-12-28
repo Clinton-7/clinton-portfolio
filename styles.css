@@ -773,3 +773,6 @@ body.has-bar{--bar:42px}
   .cs-cta{padding:28px 20px}
   .cs-section{padding-top:64px}
 }
+.cs-single{grid-template-columns:1fr;max-width:900px}
+.cs-result{padding:34px 36px;border-radius:12px;background:var(--accent-soft);border-left:4px solid var(--accent)}
+.cs-result p:not(.eyebrow){max-width:62ch;font-size:1.08rem}
