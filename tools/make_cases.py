@@ -25,7 +25,7 @@ def page(c):
   <meta property="og:title" content="{html.escape(c["og_title"])}" />
   <meta property="og:description" content="{html.escape(c["og_desc"])}" />
   <meta property="og:type" content="article" />
-  <meta property="og:image" content="/assets/clinton-suit.jpg" />
+  <meta property="og:image" content="/assets/clinton-team-cloud.jpg" />
   <meta name="theme-color" content="#0F2231" />
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
